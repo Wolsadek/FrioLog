@@ -3,3 +3,4 @@ node_modules/
 *.tsbuildinfo
 .env*.local
 api/.env
+firmware/wifi-config.h

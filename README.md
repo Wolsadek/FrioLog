@@ -32,6 +32,6 @@ O ESP8266 pode enviar leituras diretamente à API local:
 
 Os dados de exemplo são reiniciados quando a API é reiniciada. Quando vocês decidirem persistir os dados, a mesma rota poderá ganhar banco sem mudar o firmware nem o dashboard.
 
-Para validar o caminho completo sem a sonda, use o sketch [friolog_lcd_api_test.ino](firmware/friolog_lcd_api_test.ino). Ele conserva os pinos atuais do LCD, mostra o status do POST na segunda linha e envia `-18.4 °C` a cada 30 segundos. O sketch já está apontando para `192.168.130.157`; se o IPv4 mudar, ajuste `API_URL` (rode `hostname -I` para conferir). `localhost` não funciona no ESP, porque ele aponta para o próprio módulo.
+Para validar o caminho completo com o LM35, use o sketch [friolog_lcd_api_test.ino](firmware/friolog_lcd_api_test.ino). Ele conserva os pinos atuais do LCD, lê o A0 a cada dois segundos, mostra o status do POST na segunda linha e envia a temperatura real a cada 30 segundos. O sketch já está apontando para `192.168.128.72`; se o IPv4 mudar, ajuste `API_URL` (rode `hostname -I` para conferir). `localhost` não funciona no ESP, porque ele aponta para o próprio módulo.
 
 Os limites de temperatura são configurados por equipamento e, nos dados de seed, são apenas ilustrativos — não são requisitos sanitários.
